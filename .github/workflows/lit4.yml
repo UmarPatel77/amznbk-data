@@ -3,7 +3,9 @@
 name: Count /lit/
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '4-59/10 * * * *'   # every 10 minutes, off the busy top of the hour (GitHub delays those most)
+  repository_dispatch:      # an outside timer can start it too, if GitHub's own schedule runs late
+    types: [count]
   workflow_dispatch:
   push:                     # a change to the counter runs it at once (the schedule can take a while to start)
     branches: [main]
