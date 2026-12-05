@@ -1,0 +1,42 @@
+# Counts which books and authors /lit/ talks about, every 10 minutes, and publishes lit4.json on the "data" branch
+# (one commit, replaced each time, so the repository doesn't grow). amznbk.com/lit4 reads it from there.
+name: Count /lit/
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:                     # a change to the counter runs it at once (the schedule can take a while to start)
+    branches: [main]
+    paths: [collect.py, dictionary.py, .github/workflows/lit4.yml]
+permissions:
+  contents: write
+concurrency:
+  group: lit4
+  cancel-in-progress: false
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Last counts
+        run: |
+          mkdir -p out
+          if git fetch -q --depth=1 origin data 2>/dev/null; then
+            git --work-tree=out checkout FETCH_HEAD -- . && git reset -q
+          fi
+          ls -la out
+      - name: Count
+        run: python3 collect.py out
+      - name: Publish
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          rm -rf .git
+          git init -q -b data
+          git config user.name 'amznbk-data'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add state.json lit4.json
+          git commit -q -m "Counts at $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data

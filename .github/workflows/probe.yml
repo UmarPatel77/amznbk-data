@@ -1,0 +1,26 @@
+# One-off: can a GitHub runner read the /lit/ archives (Warosu, archived.moe) without a bot check? Three requests,
+# a few seconds apart; the answers go to the "probe" branch (probe.txt). A site that answers with a bot check is not
+# used: it is never worked around.
+name: Probe /lit/ archives
+on:
+  push:
+    branches: [main]
+    paths: [probe.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: mkdir -p out && python3 probe.py | tee out/probe.txt
+      - name: Publish
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out && git init -q -b probe && git config user.name 'amznbk-data' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add probe.txt && git commit -q -m "Probe at $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" probe
