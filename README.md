@@ -26,6 +26,12 @@ propaganda is not in the dictionary, so it is never counted or shown.
 - The source is named and linked wherever the counts are shown, the page is not called "4chan" anything, and it
   shows only counts, never 4chan's content.
 
+## History
+
+Counting began on 4 December 2026, with the threads 4chan's archive still held then (its last few days). Older years
+are not counted: the /lit/ archives (Warosu, archived.moe) answer automated requests from GitHub's servers with a bot
+check (see `probe.py` and the `probe` branch), and those are never worked around.
+
 ## lit4.json
 
 ```
