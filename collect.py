@@ -256,12 +256,12 @@ def run(state_dir):
     tmp = path + '.tmp'
     json.dump(state, open(tmp, 'w', encoding='utf-8'), separators=(',', ':'))
     os.replace(tmp, path)
-    publish(state, os.path.join(state_dir, 'lit4.json'), now)
+    publish(state, os.path.join(state_dir, 'lit4.json'), now, {'took': round(time.time() - now), 'requests': requests_made[0]})
     return state
 
 
 # ---------------------------------------------------------------------------------------------- publishing
-def publish(state, out, now):
+def publish(state, out, now, run_info=None):
     year = dt.datetime.fromtimestamp(now, dt.timezone.utc).year
     edges = {'d1': hour_key(now - 24 * 3600), 'd7': hour_key(now - 7 * 86400), 'd30': hour_key(now - 30 * 86400)}
 
@@ -293,6 +293,7 @@ def publish(state, out, now):
         'from': state.get('first'),
         'year': year,
         'posts': state['posts'],
+        'run': run_info or {},            # this run: seconds taken and requests made (to see that it keeps up)
         'books': sorted(({'id': i, 't': books[i][1], 'by': authors[books[i][2]][1] if books[i][2] else '', 'n': n,
                           'last': state['last']['b'].get(i)} for i, n in bt.items() if i in books),
                         key=lambda r: (-r['n']['d7'], -r['n']['all'], r['t'])),
