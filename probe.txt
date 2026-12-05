@@ -1,0 +1,3 @@
+== https://warosu.org/lit/ 200 BOT CHECK
+== https://warosu.org/lit/?task=search2&search_text=%22infinite+jest%22 200 BOT CHECK
+== https://archived.moe/_/api/chan/search/?boards=lit&text=%22infinite%20jest%22 403 BOT CHECK
