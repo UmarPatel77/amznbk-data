@@ -1,7 +1,7 @@
-# amznbk-data
+# boekon-data
 
 Counts which books and authors /lit/ (the book board on 4chan) is talking about, for
-[amznbk.com/lit4](https://amznbk.com/lit4).
+[boekon.com/lit4](https://boekon.com/lit4).
 
 **Source: [/lit/ on 4chan](https://boards.4chan.org/lit/)**, read through 4chan's public read-only
 [JSON API](https://github.com/4chan/4chan-API). Not affiliated with 4chan.

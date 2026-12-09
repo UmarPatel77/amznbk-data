@@ -4,7 +4,7 @@ import time
 import urllib.error
 import urllib.request
 
-UA = 'amznbk-data/1.0 (+https://github.com/UmarPatel77/amznbk-data)'
+UA = 'boekon-data/1.0 (+https://github.com/UmarPatel77/boekon-data)'
 URLS = ['https://warosu.org/lit/',
         'https://warosu.org/lit/?task=search2&search_text=%22infinite+jest%22',
         'https://archived.moe/_/api/chan/search/?boards=lit&text=%22infinite%20jest%22']

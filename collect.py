@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Counts which books and authors 4chan's /lit/ board is talking about, for amznbk.com/lit4.
+"""Counts which books and authors 4chan's /lit/ board is talking about, for boekon.com/lit4.
 
 Source: 4chan's read-only JSON API (https://github.com/4chan/4chan-API), board /lit/ (https://boards.4chan.org/lit/).
 Its rules are kept: at most one request a second, If-Modified-Since on every repeat request, and a thread is fetched
@@ -28,7 +28,7 @@ import dictionary
 
 API = 'https://a.4cdn.org'
 BOARD = 'lit'
-UA = 'amznbk-data/1.0 (+https://github.com/UmarPatel77/amznbk-data)'
+UA = 'boekon-data/1.0 (+https://github.com/UmarPatel77/boekon-data)'
 GAP = 1.1                  # seconds between requests: the API allows at most one a second
 MAX_REQUESTS = 900         # per run, so a run never takes much more than a quarter of an hour
 KEEP_HOURS = 32 * 24       # hourly counts kept this long (for the 24-hour, 7-day and 30-day columns)

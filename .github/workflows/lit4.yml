@@ -1,5 +1,5 @@
 # Counts which books and authors /lit/ talks about, every 10 minutes, and publishes lit4.json on the "data" branch
-# (one commit, replaced each time, so the repository doesn't grow). amznbk.com/lit4 reads it from there.
+# (one commit, replaced each time, so the repository doesn't grow). boekon.com/lit4 reads it from there.
 name: Count /lit/
 on:
   schedule:
@@ -37,7 +37,7 @@ jobs:
           cd out
           rm -rf .git
           git init -q -b data
-          git config user.name 'amznbk-data'
+          git config user.name 'boekon-data'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add state.json lit4.json
           git commit -q -m "Counts at $(date -u +%Y-%m-%dT%H:%MZ)"
